@@ -33,7 +33,7 @@ public class ProductController {
 //    }
 
     @PostMapping
-    public ResponseEntity<?> saveProduct(@RequestPart Product product, @RequestPart MultipartFile imageFile){
+    public ResponseEntity<?> saveProduct(@RequestPart("product") Product product, @RequestPart("imageFile") MultipartFile imageFile){
 
         try {
             Product newProduct = productService.addProduct(product, imageFile);
