@@ -30,9 +30,29 @@ public class ProductService {
     }
 
     public Product addProduct(Product product, MultipartFile imageFile) throws IOException {
-        product.setImageName(imageFile.getName());
+        product.setImageName(imageFile.getOriginalFilename());
         product.setImageType(imageFile.getContentType());
         product.setImageData(imageFile.getBytes());
         return productRepository.save(product);
+    }
+
+    public Product updateProduct(Long id, Product product, MultipartFile imageFile) throws IOException {
+        product.setImageData(imageFile.getBytes());
+        product.setImageName(imageFile.getOriginalFilename());
+        product.setImageType(imageFile.getContentType());
+
+        return productRepository.save(product);
+    }
+
+    public Product updateProductById(Product product, MultipartFile multipartFile) throws IOException {
+        product.setImageData(multipartFile.getBytes());
+        product.setImageName(multipartFile.getOriginalFilename());
+        product.setImageType(multipartFile.getContentType());
+
+        return productRepository.save(product);
+    }
+
+    public void deleteProductById(Long id) {
+        productRepository.deleteById(id);
     }
 }
