@@ -55,4 +55,8 @@ public class ProductService {
     public void deleteProductById(Long id) {
         productRepository.deleteById(id);
     }
+
+    public Object[] searchProducts(String keyword) {
+        return productRepository.searchProducts(keyword);
+    }
 }

@@ -3,6 +3,7 @@ package br.com.flycommerce.controller;
 import br.com.flycommerce.model.Product;
 import br.com.flycommerce.service.ProductService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +14,7 @@ import java.io.IOException;
 import java.util.List;
 
 
+@Slf4j
 @CrossOrigin
 @RestController
 @RequiredArgsConstructor
@@ -94,6 +96,17 @@ public class ProductController {
         }else {
             return new ResponseEntity<>("Product Not Found", HttpStatus.NOT_FOUND);
         }
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<Object[]> searchProducts(@RequestParam(name = "keyword") String keyword){
+        log.info("Search: {}", keyword);
+        Object[] products = productService.searchProducts(keyword);
+
+
+
+        return new ResponseEntity<>(products, HttpStatus.OK);
+
     }
 
 
